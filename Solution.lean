@@ -39,8 +39,9 @@ import Mathlib.Tactic.Ring
    `native_decide` steps (`Nat.choose 9 4 = 126` and `Nat.choose 9 2 = 36` reduce by `rfl`).
 2. `Erdos827.n_four_ge_seven : 7 ≤ n 4` and
    `Erdos827.seven_le_n_four_and_n_four_le_nine : 7 ≤ n 4 ∧ n 4 ≤ 9`, via the explicit 6-point
-   centrally symmetric integer octahedral configuration `{(±2, ±3), (±1, ±1), (±1, 0)}` on the
-   rectangular hyperbola `x² + x y - y² = -11` (respectively `x² + x y - y² = 1` under axis swap),
+   centrally symmetric integer octahedral configuration
+   `{(2, 3), (-2, -3), (1, 1), (-1, -1), (1, 0), (-1, 0)}` (antipodal pairs `±(2, 3), ±(1, 1), ±(1, 0)`)
+   on the hyperbola `x² + x y - y² = 1`,
    where all 20 triples are non-collinear, all 15 quadruples are non-concyclic, all 8 transversal
    triangles share squared circumradius `R² = 25/2`, and all 15 four-element subsets contain two
    distinct triangles of equal circumradius (certified via finite integer `decide` checks over
@@ -873,7 +874,7 @@ private lemma inGeneralPosition_mono {A B : Set ℝ²} (hAB : A ⊆ B) (hB : InG
   · intro T hTA hT4
     exact hB.2 T (hTA.trans hAB) hT4
 
-/-- Six points in octahedral general position `{(±2, ±3), (±1, ±1), (±1, 0)}` show `7 ≤ n 4`. -/
+/-- Six antipodal integer points `{(2, 3), (-2, -3), (1, 1), (-1, -1), (1, 0), (-1, 0)}` on `x² + x y - y² = 1` in general position show `7 ≤ n 4`. -/
 theorem n_four_ge_seven : 7 ≤ n 4 := by
   unfold n
   apply le_csInf ⟨9, nine_good⟩

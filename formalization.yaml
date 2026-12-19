@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Erdos Problem 827: Circumradii Upper Bound n_4 <= 9 and Octahedral Lower Bound 7 <= n_4"
+  name: "Erdos Problem 827: Circumradii Upper Bound n_4 <= 9 and Antipodal Hyperbola Lower Bound 7 <= n_4"
   description: >-
     Erdos Problem 827 asks for the least integer n_k such that every set of n_k
     points in R^2 in general position (no three collinear, no four concyclic)
@@ -14,8 +14,8 @@ project:
     pigeonhole over C(9, 4) = 126 four-subsets and C(9, 2) = 36 shared edges
     combined with two-center intersection rigidity, and additionally proves the
     companion lower bound Erdos827.n_four_ge_seven (7 <= n 4) via the explicit
-    centrally symmetric integer octahedral configuration
-    {(+-2, +-3), (+-1, +-1), (+-1, 0)}.
+    centrally symmetric 6-point integer configuration
+    {(2, 3), (-2, -3), (1, 1), (-1, -1), (1, 0), (-1, 0)} on x^2 + x*y - y^2 = 1.
   authors:
     - "Alp Albayrak"
   license: "Apache-2.0"
@@ -31,7 +31,7 @@ sources:
     authors:
       - "Leonardo Martinez"
       - "Edgardo Roldan-Pensado"
-    id: "https://doi.org/10.1007/s10474-014-0480-0"
+    id: "https://doi.org/10.1007/s10474-014-0443-z"
     type: "paper"
     location: "Acta Mathematica Hungarica 145 (2015), no. 1, 136-141 (arXiv:1402.6276)"
     relationship: "independently-proves"
@@ -82,21 +82,31 @@ status:
     - "propext"
     - "Classical.choice"
     - "Quot.sound"
+  main_results:
+    - declaration: "Erdos827.erdos_827.variants.n_four_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
 
 automation:
   methods:
     - method: "agent"
-      models: ["Gemini 4 Carbon (Google)"]
+      models: ["Gemini Karbon (Google)"]
       framework: "AlpLab Cloud Agent Hub"
       tool_setup: >-
         AI coding agent formalized the algebraic two-center and pigeonhole
         upper-bound proof of n 4 <= 9 (using rfl for binomial coefficients
         C(9, 4) = 126 and C(9, 2) = 36, with zero decide steps in n_four_le),
-        constructed and proved the 6-point octahedral lower bound 7 <= n 4
-        (with finite integer decide checks on Fin 6 and Fin 15), verified
-        Solution against Challenge via bwrap-sandboxed lake comparator across
-        Lean default, NanoDa, and con-ron, and sealed an Ed25519-signed SLSA
-        v1.0 / in-toto provenance bundle.
+        constructed and proved the 6-point antipodal hyperbola lower bound
+        7 <= n 4 (with finite integer decide checks on Fin 6 and Fin 15),
+        verified Solution against Challenge via bwrap-sandboxed lake comparator
+        across Lean default, NanoDa, and con-ron, and sealed an Ed25519-signed
+        SLSA v1.0 / in-toto provenance bundle with pinned container digests.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -125,7 +135,7 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Gemini 4 Carbon (Google)"
+    - "Gemini Karbon (Google)"
   notes: >-
     Definitions and theorem declarations in Challenge.lean were checked
     character-for-character against google-deepmind/formal-conjectures commit
@@ -142,7 +152,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Statement identical to the formal-conjectures declaration of the same name."
-    - source: "Octahedral 6-point general-position lower bound for Erdos Problem 827 at k = 4"
+    - source: "Antipodal hyperbola 6-point general-position lower bound for Erdos Problem 827 at k = 4"
       lean: "Erdos827.n_four_ge_seven"
       module: "Solution"
       status: "proved"

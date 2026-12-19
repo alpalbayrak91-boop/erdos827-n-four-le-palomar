@@ -27,6 +27,9 @@ SUBJECT_FILES = [
     "scripts/validate-formalization.rb",
     "scripts/verify-comparator.sh",
     "scripts/verify-print-axioms.sh",
+    "Dockerfile",
+    ".github/workflows/ci.yml",
+    ".github/workflows/palomar-preflight.yml",
 ]
 
 
@@ -126,6 +129,21 @@ def build_statement(root: Path, comparator_json_path: Path | None, axioms_text: 
         subjects.append({"name": rel, "digest": {"sha256": sha256_file(p)}})
 
     deps = [
+        {
+            "uri": "pkg:oci/debian@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75",
+            "name": "debian:bookworm-clean-room-container",
+            "digest": {"sha256": "1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75"},
+        },
+        {
+            "uri": "pkg:oci/python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+            "name": "python:3.12-slim-agent-hub-sandbox-container",
+            "digest": {"sha256": "5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"},
+        },
+        {
+            "uri": "git+https://github.com/PalomarRegistry/PalomarSubmission@e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+            "name": "PalomarSubmission-workflow",
+            "digest": {"gitCommit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5"},
+        },
         {
             "uri": "git+https://github.com/google-deepmind/formal-conjectures@ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a#FormalConjectures/ErdosProblems/827.lean",
             "name": "FormalConjectures/ErdosProblems/827.lean",
