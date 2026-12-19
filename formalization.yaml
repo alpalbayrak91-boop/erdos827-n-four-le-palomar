@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 827: Circumradii Upper Bound n_4 <= 9 and Octahedral Lower Bound 7 <= n_4"
+  description: >-
+    Erdos Problem 827 asks for the least integer n_k such that every set of n_k
+    points in R^2 in general position (no three collinear, no four concyclic)
+    contains a k-point subset whose C(k, 3) triangles determine circles of
+    pairwise different circumradii. Martinez and Roldan-Pensado (2015, Theorem
+    1.2) proved the upper bound n_4 <= 9. This repository proves
+    Erdos827.erdos_827.variants.n_four_le (n 4 <= 9) verbatim from
+    google-deepmind/formal-conjectures in Lean 4 with Mathlib via double
+    pigeonhole over C(9, 4) = 126 four-subsets and C(9, 2) = 36 shared edges
+    combined with two-center intersection rigidity, and additionally proves the
+    companion lower bound Erdos827.n_four_ge_seven (7 <= n 4) via the explicit
+    centrally symmetric integer octahedral configuration
+    {(+-2, +-3), (+-1, +-1), (+-1, 0)}.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10", "05D10"]
+
+sources:
+  - title: "Points defining triangles with distinct circumradii"
+    authors:
+      - "Leonardo Martinez"
+      - "Edgardo Roldan-Pensado"
+    id: "https://doi.org/10.1007/s10474-014-0480-0"
+    type: "paper"
+    location: "Acta Mathematica Hungarica 145 (2015), no. 1, 136-141 (arXiv:1402.6276)"
+    relationship: "independently-proves"
+    note: >-
+      Theorem 1.2 establishes n_4 <= 9. Solution.lean formalizes n 4 <= 9 via
+      an algebraic coordinate proof that three non-collinear points determine a
+      unique circumradius, at most two circles of fixed radius pass through two
+      distinct points, and C(9, 4) = 126 > 3 * C(9, 2) = 108 forces an edge
+      fiber of size at least 4 whose two-element complements in a 7-point set
+      must overlap.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdos Problem 827"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/827"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Problem statement, general-position convention (no three collinear, no
+      four concyclic), and summary of known bounds for k = 4 and general k.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/827.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0, blob SHA
+      9c47d558079630eaef0761d87c22bc16f34fc1c4) of Erdos827.OnCircleOfRadius,
+      Erdos827.HasDistinctCircumradii, Erdos827.n, and the target statement
+      Erdos827.erdos_827.variants.n_four_le, together with Set.Triplewise,
+      EuclideanGeometry.NonTrilinear, EuclideanGeometry.NoFourConcyclic, and
+      EuclideanGeometry.InGeneralPosition from FormalConjecturesForMathlib.
+
+status:
+  scope: >-
+    Proved: Erdos827.erdos_827.variants.n_four_le (n 4 <= 9), together with the
+    companion lower bound Erdos827.n_four_ge_seven (7 <= n 4) and combined
+    sandwich Erdos827.seven_le_n_four_and_n_four_le_nine (7 <= n 4 /\ n 4 <= 9).
+    Not formalized here: the sharp upper bound n 4 <= 7, the k = 5 upper bound
+    n 5 <= 37 (erdos_827.variants.n_five_le), and the asymptotic bound
+    n_k = O(k^9) (erdos_827.variants.martinez_roldan_pensado).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Carbon (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI coding agent formalized the algebraic two-center and pigeonhole
+        upper-bound proof of n 4 <= 9 (using rfl for binomial coefficients
+        C(9, 4) = 126 and C(9, 2) = 36, with zero decide steps in n_four_le),
+        constructed and proved the 6-point octahedral lower bound 7 <= n 4
+        (with finite integer decide checks on Fin 6 and Fin 15), verified
+        Solution against Challenge via bwrap-sandboxed lake comparator across
+        Lean default, NanoDa, and con-ron, and sealed an Ed25519-signed SLSA
+        v1.0 / in-toto provenance bundle.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine and GitHub Actions ubuntu-latest runner"
+      prompting_notes: >-
+        The human author asked the agent to prove and verify solved statements
+        from google-deepmind/formal-conjectures in a clean CI-reproducible
+        Palomar v0.4 repository with supply-chain provenance.
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was produced by an AI agent and mechanically checked by Lean,
+    NanoDa, and con-ron. The human author directed the work and is responsible
+    for this repository, without a line-by-line human mathematical review.
+
+fidelity:
+  divergences: >-
+    Identical verbatim to Set.Triplewise, EuclideanGeometry.NonTrilinear,
+    EuclideanGeometry.NoFourConcyclic, EuclideanGeometry.InGeneralPosition,
+    Erdos827.OnCircleOfRadius, Erdos827.HasDistinctCircumradii, Erdos827.n, and
+    Erdos827.erdos_827.variants.n_four_le in google-deepmind/formal-conjectures
+    at commit ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a (blob
+    9c47d558079630eaef0761d87c22bc16f34fc1c4), importing the four required
+    Mathlib submodules directly in Challenge.lean instead of
+    FormalConjecturesUtil.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 Carbon (Google)"
+  notes: >-
+    Definitions and theorem declarations in Challenge.lean were checked
+    character-for-character against google-deepmind/formal-conjectures commit
+    ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a, cross-checked with SymPy exact
+    rational geometry and Z3 SMT solver, and replayed through Lean default,
+    NanoDa, and con-ron in clean CI. No human line-by-line mathematical review
+    has been done.
+
+alignment:
+  namespace: "Erdos827"
+  statements:
+    - source: "Martinez and Roldan-Pensado (2015, Theorem 1.2), as stated in formal-conjectures"
+      lean: "Erdos827.erdos_827.variants.n_four_le"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+    - source: "Octahedral 6-point general-position lower bound for Erdos Problem 827 at k = 4"
+      lean: "Erdos827.n_four_ge_seven"
+      module: "Solution"
+      status: "proved"
+      note: "Companion lower bound 7 <= n 4 using the exact same Erdos827.n definition."
+
+acknowledgements: >-
+  Mathlib; Leonardo Martinez and Edgardo Roldan-Pensado;
+  google-deepmind/formal-conjectures for the statement; Thomas Bloom's
+  erdosproblems.com.

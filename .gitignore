@@ -1,0 +1,7 @@
+/.cache/
+/.lake/
+/docbuild/.lake/
+
+/logs/
+derleme.log
+comparator.log
